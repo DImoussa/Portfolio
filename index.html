@@ -9,7 +9,7 @@
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="preload" href="fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="world.css?v=8">
+    <link rel="stylesheet" href="world.css?v=11">
 </head>
 <body>
     <a class="skip-link" href="#parcours">Aller au contenu</a>
@@ -147,9 +147,17 @@
 
         <section class="station" id="kubiq" data-name="Kubiq">
             <article class="panel">
+                <div class="kq-lockup">
+                    <span class="kq-cube" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <p class="kq-word" aria-label="Kubiq">kubiq<span class="kq-dot">.</span></p>
+                    <p class="kq-tag">réseau social éthique</p>
+                </div>
                 <p class="panel-kind">Stages, Kubiq</p>
                 <h2>Du web au mobile</h2>
-                <a class="badge-store" href="https://apps.apple.com/fr/app/kubiq-news/id6755930874" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> Disponible sur l'App Store</a>
+                <div style="display:flex;flex-wrap:wrap;gap:0 10px">
+                    <a class="badge-store" href="https://apps.apple.com/fr/app/kubiq-news/id6755930874" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> Disponible sur l'App Store</a>
+                    <a class="badge-store" href="https://play.google.com/store/apps/dev?id=5337710465652960225&amp;hl=fr" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Disponible sur Google Play</a>
+                </div>
                 <p>Chez Kubiq, réseau social éthique contre la désinformation, j'ai porté une grande partie de l'application web React vers une app mobile React Native, utilisée en production.</p>
                 <dl class="facts">
                     <div><dt>Durée</dt><dd>11 sem.</dd></div>
@@ -160,9 +168,10 @@
                     <li>Mise en conformité App Store et RGPD, suppression de compte sécurisée</li>
                     <li>Migration du SDK Expo et d'Expo Router, tests unitaires Jest</li>
                 </ul>
-                <ul class="stack"><li>React</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Jest</li></ul>
+                <ul class="stack"><li>React</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Jest</li><li>Mistral</li></ul>
                 <div class="panel-links">
                     <a class="panel-link" href="https://apps.apple.com/fr/app/kubiq-news/id6755930874" target="_blank" rel="noopener">Voir sur l'App Store</a>
+                    <a class="panel-link" href="https://play.google.com/store/apps/dev?id=5337710465652960225&amp;hl=fr" target="_blank" rel="noopener">Voir sur Google Play</a>
                     <a class="panel-link" href="https://kubiq.net" target="_blank" rel="noopener">Site web Kubiq</a>
                     <a class="panel-link" href="projet-react-native.html">Projet en détail</a>
                 </div>
@@ -226,7 +235,7 @@
                     <div><h3>Front</h3><ul class="stack"><li>React</li><li>React Native</li><li>Next.js</li><li>TypeScript</li><li>HTML / CSS</li></ul></div>
                     <div><h3>Back</h3><ul class="stack"><li>PHP</li><li>Symfony</li><li>Java</li><li>Python</li><li>Node.js</li><li>API REST</li></ul></div>
                     <div><h3>Données</h3><ul class="stack"><li>MySQL</li><li>MongoDB</li><li>Doctrine</li><li>Prisma</li></ul></div>
-                    <div><h3>Automatisation & IA</h3><ul class="stack"><li>n8n</li><li>OpenAI</li><li>Anthropic</li><li>RAG</li><li>Playwright</li></ul></div>
+                    <div><h3>Automatisation & IA</h3><ul class="stack"><li>n8n</li><li>OpenAI</li><li>Anthropic</li><li>Mistral</li><li>RAG</li><li>Playwright</li></ul></div>
                     <div><h3>Cloud & DevOps</h3><ul class="stack"><li>AWS (EC2)</li><li>Docker</li><li>GitHub Actions</li><li>Vercel</li><li>Google Cloud</li><li>Azure</li><li>CI / CD</li></ul></div>
                 </div>
             </article>
@@ -243,7 +252,7 @@
                     <a class="btn btn-ghost" href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
                     <a class="btn btn-ghost" href="https://github.com/DImoussa" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                 </div>
-                <p class="panel-foot">&copy; 2026 Moussa Diallo. <a href="TableauSynthese/Synthese_Epreuve_E5_2025.pdf" target="_blank" rel="noopener">Tableau de synthèse E5</a></p>
+                <p class="panel-foot">&copy; 2026 Moussa Diallo.</p>
             </article>
         </section>
     </main>
@@ -260,6 +269,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="assets/world.js?v=8"></script>
+    <script src="assets/world.js?v=9"></script>
 </body>
 </html>

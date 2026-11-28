@@ -1056,7 +1056,7 @@ function buildWorld(renderer) {
     function resize() {
         W = window.innerWidth; H = window.innerHeight;
         mobile = W < 760 || (W < 1100 && H > W);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5));
         renderer.setSize(W, H, false);
         camera.aspect = W / H;
         camera.fov = mobile ? 58 : 46;
