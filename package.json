@@ -1,0 +1,14 @@
+{
+  "name": "moussa-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Portfolio de Moussa Diallo — l'archipel 3D",
+  "scripts": {
+    "build": "esbuild src/world.js --loader:.jpg=dataurl --bundle --minify --format=iife --target=es2019 --outfile=assets/world.js && esbuild src/arcade.js --bundle --minify --format=iife --target=es2019 --outfile=assets/arcade.js",
+    "dev": "esbuild src/world.js --loader:.jpg=dataurl --bundle --format=iife --target=es2019 --outfile=assets/world.js --sourcemap --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}

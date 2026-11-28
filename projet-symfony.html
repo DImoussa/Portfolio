@@ -1,16 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projets Symfony - Portfolio Diallo Moussa</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#E8E6F0">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) t = 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="preload" href="fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=2026.2">
 </head>
 <body>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
+                <span class="logo-port" aria-hidden="true"></span>
                 <h2>Moussa<span>.dev</span></h2>
             </a>
             <ul class="nav-menu" id="navMenu">
@@ -18,13 +30,13 @@
                 <li><a href="index.html#projets" class="nav-link">Autres Projets</a></li>
                 <li><a href="index.html#contact" class="nav-link">Contact</a></li>
             </ul>
-            <button class="theme-toggle" id="themeToggle">
-                <i class="fas fa-sun"></i>
-            </button>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
+                    <span></span><span></span>
+                </button>
             </div>
         </div>
     </nav>
@@ -227,7 +239,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Diallo Moussa. Tous droits réservés.</p>
+            <p>&copy; 2026 Moussa Diallo</p>
             <div class="footer-links">
                 <a href="https://github.com/DImoussa" target="_blank"><i class="fab fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank"><i class="fab fa-linkedin"></i></a>
@@ -235,11 +247,11 @@
         </div>
     </footer>
 
-    <button id="backToTop" class="back-to-top" title="Retour en haut">
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Retour en haut">
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2026.2"></script>
 </body>
 </html>
 

@@ -1,292 +1,265 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" class="no-js">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Diallo Moussa - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Moussa Diallo — Développeur full stack, automatisation & IA</title>
+    <meta name="description" content="Portfolio de Moussa Diallo : un archipel en 3D à explorer. Développeur full stack en alternance chez Fantasmagorie, Licence informatique au CNAM Paris.">
+    <meta name="theme-color" content="#0E0B2E">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="preload" href="fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="world.css?v=8">
 </head>
 <body>
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#accueil" class="logo">
-                <h2>Moussa<span>.dev</span></h2>
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#accueil" class="nav-link">Accueil</a></li>
-                <li><a href="#apropos" class="nav-link">À propos</a></li>
-                <li><a href="#parcours" class="nav-link">Parcours</a></li>
-                <li><a href="#projets" class="nav-link">Projets</a></li>
-                <li><a href="#competences" class="nav-link">Compétences</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle">
-                <i class="fas fa-sun"></i>
-            </button>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+    <a class="skip-link" href="#parcours">Aller au contenu</a>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="sky-fallback" aria-hidden="true"></div>
+
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <p>Chargement de l'archipel</p>
+    </div>
+
+    <header class="hud-top">
+        <a href="#accueil" class="brand" data-go="0">
+            <img src="Image/avatar-moussa.jpg" alt="" class="brand-photo" width="34" height="34">
+            <span>Moussa<em>.dev</em></span>
+        </a>
+        <div class="hud-actions">
+            <a href="CV/Moussa_Diallo_CV4.pdf" class="hud-btn hud-cv" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>CV</span></a>
+            <button type="button" class="hud-btn" id="planBtn" aria-haspopup="dialog" aria-controls="plan"><i class="fas fa-map" aria-hidden="true"></i><span>Plan</span></button>
         </div>
-    </nav>
+    </header>
 
-    <section id="accueil" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Bonjour, je suis <span class="gradient-text">Diallo Moussa</span></h1>
-            <p class="hero-subtitle">Développeur Full Stack | Licence Informatique</p>
-            <p class="hero-description">Passionné par le développement web et mobile, je crée des solutions innovantes avec React, Symfony et Java.</p>
-            <div class="hero-buttons">
-                <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                <a href="#contact" class="btn btn-secondary">Me contacter</a>
-                <a href="projet-arcade.html" class="btn btn-fun">
-                    <i class="fas fa-gamepad"></i> Amusez-vous !
-                </a>
-            </div>
-            <div class="social-links">
-                <a href="https://github.com/DImoussa" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:moussadou128@gmail.com"><i class="fas fa-envelope"></i></a>
-            </div>
+    <nav class="rail" id="rail" aria-label="Étapes de la visite"></nav>
+
+    <div class="hud-bottom">
+        <button type="button" class="nav-arrow" id="prevBtn" aria-label="Île précédente"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+        <div class="hud-status">
+            <span class="hud-count" id="hudCount">1 / 11</span>
+            <span class="hud-name" id="hudName">Accueil</span>
         </div>
+        <button type="button" class="nav-arrow" id="nextBtn" aria-label="Île suivante"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+    </div>
 
-        <div class="hero-image">
-            <div class="profile-card">
-                <img src="Image/imageMoussa.jpeg" alt="Diallo Moussa" class="profile-photo">
+    <main id="stations">
+
+        <section class="station station-hero" id="accueil" data-name="Accueil">
+            <div class="hero">
+                <p class="hero-hello"><img src="Image/avatar-moussa.jpg" alt="Portrait de Moussa Diallo" class="hero-avatar" width="64" height="64"><span>Bienvenue sur mon archipel</span></p>
+                <h1 class="hero-name">Moussa<br>Diallo</h1>
+                <p class="hero-role">Développeur full stack. Je construis des applis web et mobiles, et j'automatise ce qui peut l'être avec l'IA.</p>
+                <ul class="hero-facts">
+                    <li><strong>Alternant</strong> chez Fantasmagorie</li>
+                    <li><strong>Licence informatique</strong> au CNAM Paris</li>
+                    <li><strong>App iOS publiée</strong> sur l'App Store</li>
+                </ul>
+                <div class="hero-cta">
+                    <a href="#parcours" class="btn btn-main" data-go="1">Commencer la visite</a>
+                    <button type="button" class="btn btn-ghost" data-open-plan>Voir le plan</button>
+                </div>
+                <p class="hero-hint"><span class="mouse" aria-hidden="true"></span>Défile, glisse ou utilise les flèches pour voyager d'île en île</p>
             </div>
+        </section>
+
+        <section class="station" id="parcours" data-name="Parcours">
+            <span id="apropos" class="anchor"></span>
+            <article class="panel">
+                <p class="panel-kind">Qui je suis</p>
+                <h2>Parcours</h2>
+                <p>Je conçois, je déploie et j'automatise : du code jusqu'à la mise en production sur AWS, Vercel ou Google Cloud. Mon cap : un profil full stack orienté DevOps et IA.</p>
+                <ol class="timeline">
+                    <li class="now"><span class="tl-date">Depuis sept. 2026</span><strong>Alternance automatisation & IA, Fantasmagorie</strong><span>Licence Sciences de l'informatique, CNAM Paris</span></li>
+                    <li><span class="tl-date">2025 – 2026</span><strong>Développeur React / React Native, Kubiq</strong><span>Deux stages, appli en production</span></li>
+                    <li><span class="tl-date">2024 – 2026</span><strong>BTS SIO, option SLAM</strong><span>ORT Montreuil Daniel Mayer</span></li>
+                    <li><span class="tl-date">2023</span><strong>Bac STMG, spécialité SIG</strong><span>Lycée Jean Jaurès, Montreuil</span></li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="station" id="mindairy" data-name="Mindairy">
+            <span id="projets" class="anchor"></span>
+            <article class="panel">
+                <div class="fx-lockup">
+                    <h2 class="fx-title" data-text="Mindairy × Fantasmagorie"><span>Mindairy</span> <span class="fx-x" aria-label="avec">×</span> <a href="https://fantasmagorie.com/projets" target="_blank" rel="noopener">Fantasmagorie</a></h2>
+                    <canvas class="fx-curtain" aria-hidden="true"></canvas>
+                </div>
+                <p class="panel-kind">Projet pro</p>
+                <p class="badge-store"><i class="fab fa-apple" aria-hidden="true"></i> Disponible sur l'App Store</p>
+                <p>Une application de réunions intelligente : elle enregistre, transcrit, résume, identifie qui parle et range chaque information par pôle (RH, production, commercial, direction). Je l'ai conçue et développée du serveur jusqu'à l'app iOS.</p>
+                <dl class="facts">
+                    <div><dt>Audio max</dt><dd>1 Go</dd></div>
+                    <div><dt>Plateformes</dt><dd>Web + iOS</dd></div>
+                    <div><dt>Tests mobiles</dt><dd>28</dd></div>
+                </dl>
+                <ul class="points">
+                    <li>Traitement asynchrone résilient : l'API répond tout de suite, le travail reprend depuis MongoDB avec relances automatiques et une tâche planifiée</li>
+                    <li>Longs enregistrements découpés avec FFmpeg puis résumés par blocs, pour ne perdre aucune intervention</li>
+                    <li>Bot Playwright qui rejoint Google Meet et capte la réunion en direct</li>
+                </ul>
+                <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>MongoDB</li><li>OpenAI</li><li>FFmpeg</li><li>Playwright</li><li>Expo</li><li>Vercel</li></ul>
+            </article>
+        </section>
+
+        <section class="station" id="crm" data-name="Spectra CRM">
+            <article class="panel">
+                <div class="fx-lockup">
+                    <h2 class="fx-title" data-text="Spectra CRM × Fantasmagorie"><span>Spectra CRM</span> <span class="fx-x" aria-label="avec">×</span> <a href="https://fantasmagorie.com/projets" target="_blank" rel="noopener">Fantasmagorie</a></h2>
+                    <canvas class="fx-curtain" aria-hidden="true"></canvas>
+                </div>
+                <p class="panel-kind">Projet pro</p>
+                <p>L'outil de pilotage commercial du groupe : pipeline, entreprises, contacts, opportunités, campagnes et relances, cloisonnés par pôle (Agency, Entertainment, SFX, CreativGen, Influence).</p>
+                <dl class="facts">
+                    <div><dt>Pôles</dt><dd>5</dd></div>
+                    <div><dt>Modèles IA</dt><dd>2 niveaux</dd></div>
+                    <div><dt>Accès</dt><dd>RBAC</dd></div>
+                </dl>
+                <ul class="points">
+                    <li>IA à deux étages : un modèle léger trie et extrait, un modèle avancé ne rédige que quand c'est utile</li>
+                    <li>Filtre déterministe avant chaque appel, cache par empreinte et budget plafonné par pôle pour maîtriser les coûts</li>
+                    <li>Gmail, Google Ads, API Sirene, radar d'événements et veille des appels d'offres publics</li>
+                    <li>Nourri automatiquement par les comptes rendus de Mindairy</li>
+                </ul>
+                <ul class="stack"><li>Next.js 16</li><li>MongoDB</li><li>Google OAuth</li><li>OpenAI</li><li>Tailwind</li><li>Vercel</li></ul>
+            </article>
+        </section>
+
+        <section class="station" id="ssd" data-name="SSD Drive Sync">
+            <article class="panel">
+                <p class="panel-kind">Projet pro, Fantasmagorie</p>
+                <h2>SSD Drive Sync</h2>
+                <p>Une application de bureau Windows et macOS. On branche un SSD : il est reconnu par son numéro de série et l'inventaire des disques dans Google Sheets se met à jour tout seul, emprunt compris.</p>
+                <dl class="facts">
+                    <div><dt>Systèmes</dt><dd>Win + Mac</dd></div>
+                    <div><dt>Version</dt><dd>1.1.9</dd></div>
+                    <div><dt>Mises à jour</dt><dd>Auto</dd></div>
+                </dl>
+                <ul class="points">
+                    <li>L'IA associe les bonnes colonnes, sans jamais écraser une formule ni une colonne protégée</li>
+                    <li>Chaîne CI GitHub Actions : installeur .exe et .dmg universel générés à chaque version, diffusés par electron-updater</li>
+                    <li>Aucune clé API dans l'installeur : elle est demandée au premier lancement</li>
+                </ul>
+                <ul class="stack"><li>Electron</li><li>JavaScript</li><li>Google Sheets API</li><li>OpenAI</li><li>GitHub Actions</li></ul>
+            </article>
+        </section>
+
+        <section class="station" id="kubiq" data-name="Kubiq">
+            <article class="panel">
+                <p class="panel-kind">Stages, Kubiq</p>
+                <h2>Du web au mobile</h2>
+                <a class="badge-store" href="https://apps.apple.com/fr/app/kubiq-news/id6755930874" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> Disponible sur l'App Store</a>
+                <p>Chez Kubiq, réseau social éthique contre la désinformation, j'ai porté une grande partie de l'application web React vers une app mobile React Native, utilisée en production.</p>
+                <dl class="facts">
+                    <div><dt>Durée</dt><dd>11 sem.</dd></div>
+                    <div><dt>Langues</dt><dd>FR / EN</dd></div>
+                    <div><dt>Bugs critiques</dt><dd>15+</dd></div>
+                </dl>
+                <ul class="points">
+                    <li>Mise en conformité App Store et RGPD, suppression de compte sécurisée</li>
+                    <li>Migration du SDK Expo et d'Expo Router, tests unitaires Jest</li>
+                </ul>
+                <ul class="stack"><li>React</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Jest</li></ul>
+                <div class="panel-links">
+                    <a class="panel-link" href="https://apps.apple.com/fr/app/kubiq-news/id6755930874" target="_blank" rel="noopener">Voir sur l'App Store</a>
+                    <a class="panel-link" href="https://kubiq.net" target="_blank" rel="noopener">Site web Kubiq</a>
+                    <a class="panel-link" href="projet-react-native.html">Projet en détail</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="station" id="dbmapper" data-name="DB Mapper">
+            <article class="panel">
+                <p class="panel-kind">Projet perso, open source</p>
+                <h2>Doctrine DB Mapper Bundle</h2>
+                <p>Un bundle Symfony que j'ai conçu et publié sur Packagist : il lit une base MySQL existante et génère les entités Doctrine, relations comprises. Il est né sur GestTravaux Pro, pour éviter à l'équipe d'écrire toutes les entités à la main.</p>
+                <dl class="facts">
+                    <div><dt>Installations</dt><dd id="dbInstalls">50+</dd></div>
+                    <div><dt>Version</dt><dd id="dbVersion">1.4.1</dd></div>
+                    <div><dt>Relations</dt><dd>4 types</dd></div>
+                </dl>
+                <code class="cmd">composer require dimoussa/doctrine-db-mapper-bundle</code>
+                <ul class="points">
+                    <li>Détecte clés étrangères, tables de jonction ManyToMany et clés primaires composites</li>
+                    <li>Mode CLI interactif avec plan de changements et aperçu du SQL avant toute exécution</li>
+                    <li>Génère repositories, getters, setters et méthodes de collections</li>
+                </ul>
+                <ul class="stack"><li>PHP</li><li>Symfony</li><li>Doctrine</li><li>MySQL</li><li>Composer</li></ul>
+                <a class="panel-link" href="projet-dbmapper.html">Voir le projet en détail</a>
+            </article>
+        </section>
+
+        <section class="station" id="gesttravaux" data-name="GestTravaux">
+            <article class="panel">
+                <p class="panel-kind">Projet de formation</p>
+                <h2>GestTravaux Pro</h2>
+                <p>Un système de gestion de travaux immobiliers pour IMMOSYNC, en deux applications qui partagent la même base MySQL : un site Symfony avec PWA pour le terrain, et un logiciel Java pour les bureaux.</p>
+                <ul class="points">
+                    <li>Espaces inspecteur, entrepreneur, propriétaire et administrateur</li>
+                    <li>Carte des chantiers, devis, photos et documents depuis le terrain</li>
+                </ul>
+                <ul class="stack"><li>Symfony 7</li><li>Java</li><li>MySQL</li><li>PWA</li></ul>
+                <div class="panel-links">
+                    <a class="panel-link" href="projet-gesttravaux.html">Version web</a>
+                    <a class="panel-link" href="projet-gesttravaux-java.html">Version desktop</a>
+                    <a class="panel-link" href="projet-symfony.html">Autres projets Symfony</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="station" id="arcade" data-name="Arcade">
+            <article class="panel">
+                <p class="panel-kind">Pause</p>
+                <h2>Arcade Designer</h2>
+                <p>Un casse-briques en 3D, plein écran : arène synthwave, briques néon qui explosent, bonus, combos et sons synthétisés en direct. Sur l'île, la borne joue toute seule : à toi de faire mieux qu'elle.</p>
+                <ul class="stack"><li>JavaScript</li><li>Three.js</li><li>WebGL</li><li>Web Audio</li></ul>
+                <a class="btn btn-main btn-play" href="projet-arcade.html"><i class="fas fa-gamepad" aria-hidden="true"></i> Jouer</a>
+            </article>
+        </section>
+
+        <section class="station" id="competences" data-name="Compétences">
+            <article class="panel">
+                <p class="panel-kind">Ma boîte à outils</p>
+                <h2>Compétences</h2>
+                <div class="skills">
+                    <div><h3>Front</h3><ul class="stack"><li>React</li><li>React Native</li><li>Next.js</li><li>TypeScript</li><li>HTML / CSS</li></ul></div>
+                    <div><h3>Back</h3><ul class="stack"><li>PHP</li><li>Symfony</li><li>Java</li><li>Python</li><li>Node.js</li><li>API REST</li></ul></div>
+                    <div><h3>Données</h3><ul class="stack"><li>MySQL</li><li>MongoDB</li><li>Doctrine</li><li>Prisma</li></ul></div>
+                    <div><h3>Automatisation & IA</h3><ul class="stack"><li>n8n</li><li>OpenAI</li><li>Anthropic</li><li>RAG</li><li>Playwright</li></ul></div>
+                    <div><h3>Cloud & DevOps</h3><ul class="stack"><li>AWS (EC2)</li><li>Docker</li><li>GitHub Actions</li><li>Vercel</li><li>Google Cloud</li><li>Azure</li><li>CI / CD</li></ul></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="station" id="contact" data-name="Contact">
+            <article class="panel panel-contact">
+                <p class="panel-kind">Fin du voyage</p>
+                <h2>On travaille ensemble&nbsp;?</h2>
+                <p>Un projet, une alternance, une question : écris-moi.</p>
+                <a href="mailto:moussadou128@gmail.com" class="mail">moussadou128@gmail.com</a>
+                <div class="contact-row">
+                    <button type="button" class="btn btn-ghost" id="copyMail" data-copy="moussadou128@gmail.com"><i class="far fa-copy" aria-hidden="true"></i> <span>Copier l'adresse</span></button>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                    <a class="btn btn-ghost" href="https://github.com/DImoussa" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                </div>
+                <p class="panel-foot">&copy; 2026 Moussa Diallo. <a href="TableauSynthese/Synthese_Epreuve_E5_2025.pdf" target="_blank" rel="noopener">Tableau de synthèse E5</a></p>
+            </article>
+        </section>
+    </main>
+
+    <div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="planTitle" hidden>
+        <div class="plan-inner">
+            <div class="plan-head">
+                <h2 id="planTitle">Plan de l'archipel</h2>
+                <button type="button" class="hud-btn" id="planClose" aria-label="Fermer le plan"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <ol class="plan-list" id="planList"></ol>
         </div>
-    </section>
+    </div>
 
-    <section id="apropos" class="about">
-        <div class="container">
-            <h2 class="section-title">À propos de moi</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Je suis actuellement étudiant en <strong>Licence Sciences de l’Informatique (CNAM Paris)</strong> et <strong>Développeur Full Stack</strong>. Je suis également <strong>alternant chez Fantasmagorie en Automatisation &amp; IA</strong>.</p>
-                    <p>À l'avenir, j'aimerais me spécialiser en tant que <strong>DevOps</strong> et réaliser de grands projets qui ont un impact réel.</p>
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Montreuil, 93100</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Licence Sciences de l'Informatique</span>
-                        </div>
-                        <div class="info-item">
-                            <i class="fas fa-globe"></i>
-                            <span>Français, Anglais</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <section id="parcours" class="timeline">
-        <div class="container">
-            <h2 class="section-title">Parcours Professionnel</h2>
-            <div class="timeline-items">
-                <div class="timeline-item" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">09/2026 - En cours</div>
-                        <h3>Licence Sciences de l'informatique</h3>
-                        <h4>CNAM Paris</h4>
-                        <h4>Fantasmagorie : Alternance Automatisation &amp; IA</h4>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">05/2025 - 07/2026</div>
-                        <h3>Développeur Full Stack React / React Native</h3>
-                        <h4>Kubiq | Distanciel | Stage</h4>
-                        <ul>
-                            <li>Développement et optimisation d'applications web (React) et mobile (React Native)</li>
-                            <li>Gestion du Dark Mode, traduction multilingue, migration SDK Expo</li>
-                            <li>Correction de bugs critiques et amélioration de la navigation</li>
-                            <li>Participation aux réunions hebdomadaires</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">01/2024 - 06/2026</div>
-                        <h3>BTS SIO: SLAM</h3>
-                        <h4>ORT Montreuil Daniel Mayer | Montreuil</h4>
-                    </div>
-                </div>
-                <div class="timeline-item" data-aos="fade-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">09/2022</div>
-                        <h3>Baccalauréat: STMG - SIG</h3>
-                        <h4>Lycée Jean Jaurès | Montreuil</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projets" class="projects">
-        <div class="container">
-            <h2 class="section-title">Mes Projets</h2>
-
-            <div class="projects-category">
-                <h3 class="category-title"><i class="fas fa-graduation-cap"></i> Projets en cours de formation</h3>
-                <div class="projects-grid">
-                    <a href="projet-symfony.html" class="project-card" data-aos="zoom-in">
-                        <div class="project-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h3>Projets Symfony</h3>
-                    </a>
-
-                    <a href="projet-gesttravaux.html" class="project-card" data-aos="zoom-in">
-                        <div class="project-icon">
-                            <i class="fab fa-php"></i>
-                        </div>
-                        <h3>GestTravaux Pro — Symfony</h3>
-                    </a>
-
-                    <a href="projet-gesttravaux-java.html" class="project-card" data-aos="zoom-in">
-                        <div class="project-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <h3>GestTravaux Pro — Java</h3>
-                    </a>
-                </div>
-            </div>
-
-            <div class="projects-category">
-                <h3 class="category-title"><i class="fas fa-briefcase"></i> Projets professionnels</h3>
-                <div class="projects-grid">
-                    <a href="projet-react-native.html" class="project-card" data-aos="zoom-in">
-                        <div class="project-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h3>Application React / Native</h3>
-                    </a>
-                </div>
-            </div>
-
-            <div class="projects-category">
-                <h3 class="category-title"><i class="fas fa-user"></i> Projets personnels</h3>
-                <div class="projects-grid">
-                    <a href="projet-dbmapper.html" class="project-card" data-aos="zoom-in">
-                        <div class="project-icon">
-                            <i class="fas fa-cubes"></i>
-                        </div>
-                        <h3>Doctrine DB Mapper Bundle</h3>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="competences" class="skills">
-        <div class="container">
-            <h2 class="section-title">Compétences</h2>
-            <div class="skills-container">
-                <div class="skill-category" data-aos="fade-right">
-                    <h3><i class="fas fa-code"></i> Frontend</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">HTML/CSS</div>
-                        <div class="skill-item">JavaScript</div>
-                        <div class="skill-item">React</div>
-                        <div class="skill-item">React Native</div>
-                    </div>
-                </div>
-
-                <div class="skill-category" data-aos="fade-up">
-                    <h3><i class="fas fa-server"></i> Backend</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">PHP</div>
-                        <div class="skill-item">Symfony</div>
-                        <div class="skill-item">Java</div>
-                        <div class="skill-item">Python</div>
-                        <div class="skill-item">API</div>
-                    </div>
-                </div>
-
-                <div class="skill-category" data-aos="fade-left">
-                    <h3><i class="fas fa-database"></i> Base de données</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">SQL</div>
-                        <div class="skill-item">MySQL</div>
-                        <div class="skill-item">Doctrine</div>
-                    </div>
-                </div>
-
-                <div class="skill-category" data-aos="fade-right">
-                    <h3><i class="fas fa-tools"></i> Outils</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">PhPStorm</div>
-                        <div class="skill-item">IntelliJ IDEA</div>
-                        <div class="skill-item">Azure</div>
-                        <div class="skill-item">Docker</div>
-                        <div class="skill-item">n8n</div>
-                        <div class="skill-item">AWS</div>
-                        <div class="skill-item">EC2</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Me Contacter</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item" data-aos="fade-right">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>moussadou128@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item" data-aos="fade-right">
-                        <i class="fab fa-linkedin"></i>
-                        <div>
-                            <h4>LinkedIn</h4>
-                            <a href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank" class="contact-link">Voir mon profil</a>
-                        </div>
-                    </div>
-                    <div class="contact-item" data-aos="fade-right">
-                        <i class="fab fa-github"></i>
-                        <div>
-                            <h4>GitHub</h4>
-                            <a href="https://github.com/DImoussa" target="_blank" class="contact-link">github.com/DImoussa</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Diallo Moussa. Tous droits réservés.</p>
-            <div class="footer-links">
-                <a href="TableauSynthese/Synthese_Epreuve_E5_2025.pdf" target="_blank" class="footer-link-text">
-                    <i class="fas fa-file-pdf"></i>
-                    <span>Tableau de synthese</span>
-                </a>
-                <a href="https://github.com/DImoussa" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/moussa-diallo-a99706236/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <button id="backToTop" class="back-to-top" title="Retour en haut">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <script src="script.js"></script>
+    <script src="assets/world.js?v=8"></script>
 </body>
 </html>
-
