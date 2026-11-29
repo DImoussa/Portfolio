@@ -588,8 +588,6 @@ body.at-start .hud-bottom { opacity: 0; pointer-events: none; transform: transla
     .station:not(.station-hero) { justify-content: center; }
     .panel { width: min(620px, 100%); }
     .rail { display: none; }
-    .hud-cv span { display: none; }
-    .hud-cv { padding: 0; }
 
     .station {
         align-items: flex-end;
