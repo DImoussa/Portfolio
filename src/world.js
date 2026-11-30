@@ -235,40 +235,44 @@ onScroll();
         const a = palette[i], b = palette[i + 1];
         return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
     };
-    const items = canvases.map((c, k) => ({ c, x: c.getContext('2d'), seed: k * 3.7, visible: false, strands: Array.from({ length: 150 }, (_, i) => ({ u: i / 149 + (Math.random() - 0.5) * 0.01, w: 1.4 + Math.random() * 4, ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 0.9, a: 0.14 + Math.random() * 0.36 })) }));
+    const items = canvases.map((c, k) => ({ c, x: c.getContext('2d'), seed: k * 3.7, visible: false, strands: Array.from({ length: 80 }, (_, i) => ({ u: i / 79 + (Math.random() - 0.5) * 0.01, w: 2.4 + Math.random() * 6, ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 0.9, a: 0.14 + Math.random() * 0.36 })) }));
     function size(it) {
         const r = it.c.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = 0.6; // basse définition volontaire : le flou du rideau masque tout, et ça coûte 3x moins cher
         it.W = Math.max(1, Math.round(r.width)); it.H = Math.max(1, Math.round(r.height));
         it.c.width = it.W * dpr; it.c.height = it.H * dpr;
         it.x.setTransform(dpr, 0, 0, dpr, 0, 0);
+        it.grads = null;
     }
     function draw(it, t) {
         const { x, W, H } = it;
         x.globalCompositeOperation = 'source-over';
         x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
         x.globalCompositeOperation = 'lighter';
-        x.filter = 'blur(1.6px)';
         const drift = Math.sin(t * 0.15 + it.seed) * 0.12;
         for (const s of it.strands) {
             const wave = Math.sin(t * s.sp + s.ph) * 0.012;
             const u = s.u + wave;
-            const [r, g, b] = colorAt(u + drift + Math.sin(t * 0.2 + s.ph) * 0.04);
             const cx = u * W;
             // les fils s'évasent vers le bas, comme un rideau
             const spread = (u - 0.5) * W * 0.42;
-            const grad = x.createLinearGradient(0, 0, 0, H);
-            grad.addColorStop(0, `rgba(${r | 0},${g | 0},${b | 0},0)`);
-            grad.addColorStop(0.35, `rgba(${r | 0},${g | 0},${b | 0},${(s.a * 0.35).toFixed(3)})`);
-            grad.addColorStop(0.8, `rgba(${r | 0},${g | 0},${b | 0},${s.a.toFixed(3)})`);
-            grad.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},${(s.a * 0.6).toFixed(3)})`);
+            if (!it.grads) it.grads = new Map();
+            let grad = it.grads.get(s);
+            if (!grad) {
+                const [r, g, b] = colorAt(s.u);
+                grad = x.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, `rgba(${r | 0},${g | 0},${b | 0},0)`);
+                grad.addColorStop(0.35, `rgba(${r | 0},${g | 0},${b | 0},${(s.a * 0.35).toFixed(3)})`);
+                grad.addColorStop(0.8, `rgba(${r | 0},${g | 0},${b | 0},${s.a.toFixed(3)})`);
+                grad.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},${(s.a * 0.6).toFixed(3)})`);
+                it.grads.set(s, grad);
+            }
             x.strokeStyle = grad; x.lineWidth = s.w;
             x.beginPath(); x.moveTo(cx, 0);
             x.bezierCurveTo(cx, H * 0.45, cx + spread * 0.35, H * 0.75, cx + spread, H);
             x.stroke();
         }
         // brume blanche en bas, puis retour au fond du panneau
-        x.filter = 'none';
         x.globalCompositeOperation = 'source-over';
         const mist = x.createLinearGradient(0, H * 0.55, 0, H);
         mist.addColorStop(0, 'rgba(255,255,255,0)');
@@ -289,8 +293,11 @@ onScroll();
     const still = reduceMQ.matches;
     items.forEach((it) => draw(it, 0));
     if (still) return;
+    let last = 0;
     (function loop(now) {
         requestAnimationFrame(loop);
+        if (now - last < 40) return; // ~25 images/s suffisent pour un rideau lent
+        last = now;
         const t = now / 1000;
         items.forEach((it) => { if (it.visible) { if (!it.W || it.c.width < 2) size(it); draw(it, t); } });
     })(performance.now());
